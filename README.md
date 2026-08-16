@@ -1,11 +1,11 @@
 # superapp-api
 
-API de apoio para a jornada de **Transferência via Pix** de um super-app bancário.
+Supporting API for the **Pix Transfer** journey of a banking super-app.
 
-Este projeto é um mock de backend: não há banco de dados real. Todos os dados
-(contas, saldos e contatos) ficam em memória na classe
-[`FakeDataStore`](src/main/java/com/superapp/api/data/FakeDataStore.java) e são
-reiniciados sempre que a aplicação é reiniciada.
+This project is a backend mock: there is no real database. All data
+(accounts, balances, and contacts) lives in memory in the
+[`FakeDataStore`](src/main/java/com/superapp/api/data/FakeDataStore.java) class and is
+reset every time the application restarts.
 
 ## Stack
 
@@ -13,47 +13,47 @@ reiniciados sempre que a aplicação é reiniciada.
 - Spring Boot 3.3.5 (Web + Validation)
 - Maven
 
-## Estrutura do projeto
+## Project structure
 
 ```
 src/main/java/com/superapp/api/
-├── controller/   # Endpoints REST (Account, Contact, Pix)
-├── service/      # Regras de negócio
-├── model/        # Entidades de domínio (Account, Contact, PixKeyType)
-├── dto/          # Objetos de request/response da API
-├── data/         # FakeDataStore: dados mockados em memória
-└── exception/    # Exceções de negócio + tratamento global de erros
+├── controller/   # REST endpoints (Account, Contact, Pix)
+├── service/      # Business rules
+├── model/        # Domain entities (Account, Contact, PixKeyType)
+├── dto/          # API request/response objects
+├── data/         # FakeDataStore: mocked in-memory data
+└── exception/    # Business exceptions + global error handling
 ```
 
-## Como rodar localmente
+## Running locally
 
-Pré-requisitos: JDK 17+ e Maven (ou use o wrapper `mvnw`, se disponível).
+Prerequisites: JDK 17+ and Maven (or use the `mvnw` wrapper, if available).
 
 ```bash
-# subir a aplicação
+# start the application
 mvn spring-boot:run
 ```
 
-A API sobe em `http://localhost:8080`.
+The API runs on `http://localhost:8080`.
 
-Para gerar o jar e rodar manualmente:
+To build the jar and run it manually:
 
 ```bash
 mvn clean package
 java -jar target/superapp-api-0.0.1-SNAPSHOT.jar
 ```
 
-## Dados mockados
+## Mocked data
 
-- **Conta do usuário logado** (usada como remetente em toda transferência Pix): `id = 1`, saldo inicial `R$ 4120.58`.
-- Outras contas (`id = 2`, `id = 3`) existem apenas para teste do endpoint de saldo.
-- 5 contatos salvos com diferentes tipos de chave Pix (CPF, CNPJ, e-mail, telefone, chave aleatória).
+- **Logged-in user's account** (used as sender in every Pix transfer): `id = 1`, initial balance `R$ 4120.58`.
+- Other accounts (`id = 2`, `id = 3`) exist only for testing the balance endpoint.
+- 5 saved contacts with different Pix key types (CPF, CNPJ, email, phone, random key).
 
 ## Endpoints
 
 ### `GET /accounts/{id}/balance`
 
-Retorna o saldo de uma conta.
+Returns the balance of an account.
 
 ```bash
 curl http://localhost:8080/accounts/1/balance
@@ -66,11 +66,11 @@ curl http://localhost:8080/accounts/1/balance
 }
 ```
 
-Se a conta não existir, retorna `404 Not Found`.
+If the account does not exist, returns `404 Not Found`.
 
 ### `GET /contacts`
 
-Lista os destinatários salvos.
+Lists the saved recipients.
 
 ```bash
 curl http://localhost:8080/contacts
@@ -85,8 +85,8 @@ curl http://localhost:8080/contacts
 
 ### `POST /pix/transfer`
 
-Realiza uma transferência Pix a partir da conta do usuário logado (`id = 1`)
-para um contato salvo.
+Performs a Pix transfer from the logged-in user's account (`id = 1`)
+to a saved contact.
 
 ```bash
 curl -X POST http://localhost:8080/pix/transfer \
@@ -94,7 +94,7 @@ curl -X POST http://localhost:8080/pix/transfer \
   -d '{"recipientId": 1, "amount": 150.00}'
 ```
 
-Resposta em caso de sucesso (`200 OK`):
+Response on success (`200 OK`):
 
 ```json
 {
@@ -107,23 +107,23 @@ Resposta em caso de sucesso (`200 OK`):
 }
 ```
 
-## Tratamento de erros
+## Error handling
 
-Todas as respostas de erro seguem o formato:
+All error responses follow this format:
 
 ```json
 {
   "timestamp": "2026-08-12T13:00:00Z",
   "status": 400,
   "error": "Bad Request",
-  "message": "Saldo insuficiente para realizar esta transferencia"
+  "message": "Insufficient balance to complete this transfer"
 }
 ```
 
-| Cenário                                   | Status HTTP |
+| Scenario                                    | HTTP Status |
 |--------------------------------------------|-------------|
-| Saldo insuficiente na transferência Pix     | `400 Bad Request` |
-| Corpo da requisição inválido (ex: `amount` ausente ou negativo) | `400 Bad Request` |
-| Destinatário (`recipientId`) inexistente    | `404 Not Found` |
-| Conta (`GET /accounts/{id}/balance`) inexistente | `404 Not Found` |
-| Erro inesperado                             | `500 Internal Server Error` |
+| Insufficient balance for a Pix transfer     | `400 Bad Request` |
+| Invalid request body (e.g. missing or negative `amount`) | `400 Bad Request` |
+| Recipient (`recipientId`) does not exist    | `404 Not Found` |
+| Account (`GET /accounts/{id}/balance`) does not exist | `404 Not Found` |
+| Unexpected error                            | `500 Internal Server Error` |

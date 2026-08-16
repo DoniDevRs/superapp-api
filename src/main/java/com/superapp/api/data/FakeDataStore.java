@@ -11,21 +11,21 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Fonte de dados fake, em memoria, usada no lugar de um banco de dados real.
- * Toda a "persistencia" desta API vive nesta classe enquanto a aplicacao
- * estiver em execucao (os dados sao reiniciados a cada restart).
+ * Fake, in-memory data source used in place of a real database.
+ * All "persistence" for this API lives in this class while the application
+ * is running (data is reset on every restart).
  */
 @Component
 public class FakeDataStore {
 
-    /** Conta do usuario atualmente logado no super-app (id fixo usado como remetente nas transferencias Pix). */
+    /** Currently logged-in user's account in the super-app (fixed id used as sender in Pix transfers). */
     public static final Long CURRENT_ACCOUNT_ID = 1L;
 
     private final Map<Long, Account> accounts = new ConcurrentHashMap<>();
     private final Map<Long, Contact> contacts = new ConcurrentHashMap<>();
 
     public FakeDataStore() {
-        accounts.put(1L, new Account(1L, "Voce", new BigDecimal("4120.58")));
+        accounts.put(1L, new Account(1L, "You", new BigDecimal("4120.58")));
         accounts.put(2L, new Account(2L, "Joana Lima", new BigDecimal("980.10")));
         accounts.put(3L, new Account(3L, "Carlos Souza", new BigDecimal("15230.00")));
 

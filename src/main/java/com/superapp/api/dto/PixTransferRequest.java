@@ -7,11 +7,11 @@ import java.math.BigDecimal;
 
 public record PixTransferRequest(
 
-        @NotNull(message = "recipientId e obrigatorio")
+        @NotNull(message = "recipientId is required")
         Long recipientId,
 
-        @NotNull(message = "amount e obrigatorio")
-        @Positive(message = "amount deve ser maior que zero")
+        @NotNull(message = "amount is required")
+        @Positive(message = "amount must be greater than zero")
         BigDecimal amount
 ) {
 }

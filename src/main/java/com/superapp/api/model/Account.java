@@ -3,8 +3,8 @@ package com.superapp.api.model;
 import java.math.BigDecimal;
 
 /**
- * Conta bancaria mockada em memoria. O saldo e mutavel pois e debitado
- * a cada transferencia Pix realizada com sucesso.
+ * Mocked in-memory bank account. The balance is mutable since it is debited
+ * on every successful Pix transfer.
  */
 public class Account {
 

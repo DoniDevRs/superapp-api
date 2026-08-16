@@ -15,7 +15,7 @@
     <artifactId>superapp-api</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>superapp-api</name>
-    <description>API de apoio para a jornada de Transferencia via Pix de um super-app bancario</description>
+    <description>Supporting API for the Pix Transfer journey of a banking super-app</description>
 
     <properties>
         <java.version>17</java.version>
